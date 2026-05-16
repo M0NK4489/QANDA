@@ -1,0 +1,4 @@
+- Nice layout
+- Usability down to 700 x 700 px
+- Seperated scrolling between div's
+- It is clear which thread you have selected 

@@ -1,0 +1,266 @@
+<link rel="stylesheet"href="styles/global.css"/>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>QUANDA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- You can add your styles and scripts here -->
+    <link rel="stylesheet" type="text/css" media="screen" href="styles/global.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.1/dist/css/bootstrap.min.css">
+    <!-- 4.5.1 -->
+    
+</head>
+<body>
+    <header>
+
+    </header>
+    <main role="main">
+    <body>
+        <input type="button" class="btn btn-primary" id="back" name="back" value="BACK" style="display:none">
+
+        <div id="error-page" class="error-page">
+            <div class="error-content">
+                <span class="closeIcon"><i class="fas fa-times"></i>X</span>
+                <div class="error-body">
+                    <span class="icon"><i class="fas fa-exclamation-triangle"></i></span>
+                    <div class="right-items">
+                        <h1>Ooops!</h1>
+                        <p>Something went wrong</p>
+                        <p id="error-message" class="error-message"><b></b></p>
+                        <button id="closeBtn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-signin" id ='login-page'>
+            <h1 class="display-3 mb-5">QUANDA</h1>
+            <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
+            <input type="email" id="log-email" class="form-control" placeholder="Email address" required autofocus>
+            <input type="password" id="log-password" class="form-control" placeholder="Password" required>
+
+            <button id="log-submit" class="btn btn-lg btn-primary btn-block" type="button" >Sign in</button>
+            <button id="register" class="btn btn-lg btn-primary btn-block" type="button" >Register</button>
+            
+            
+        </div>
+
+        <div class="form-signin" id='register-page' style="display:none;">
+            <h1 class="h3 mb-3 font-weight-normal">Welcome to the registration page</h1>
+            <input type="email" id="reg-email" class="form-control" placeholder="Email address" required>
+            <input type="password" id="reg-password" class="form-control" placeholder="Password" required>
+            <input type="password" id="reg-conf-password" class="form-control" placeholder="Confirmation Password" required>
+            <input type="name" id="reg-name" class="form-control" placeholder="Name" required>
+
+            <button id="reg-submit" class="btn btn-lg btn-primary btn-block" type="button" >Register</button>
+            
+            
+        </div>
+
+        
+
+
+
+        <div id="dashboard-page" style="display:none">
+            <div class="inner-wrapper">
+                
+        
+                <!-- Inner main -->
+                <div>
+                <div class="inner-main">
+                    <!-- Inner main header -->
+                    <div class="inner-main-header">
+                        <!-- THIS BELOW IS ALL THE FOLD BUTTONS -->
+                        <button type="button" id="userBtn" data-toggle="modal" data-target="#user-profile">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 287" id="svg-img">
+                                <path fill="#DDD" d="m169,.5a169,169 0 1,0 2,0zm0,86a76,76 0 1
+                                1-2,0zM57,287q27-35 67-35h92q40,0 67,35a164,164 0 0,1-226,0"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="edit" style="display:none;">Edit</button>
+                        <button type="button" class="btn btn-outline-primary" id="delete" style="display:none;">Delete</button>
+                        <button type="button" class="btn btn-outline-primary" id="like" style="display:none;">Like</button>
+                        <button type="button" class="btn btn-outline-primary" id="watch" style="display:none;">Watch</button>
+                        <input type="button" class="btn btn-primary mr-3" id="logout" name="logout" value="LOGOUT" style="display:block;">
+                        <button class="btn btn-primary" id="new-threadBtn" type="button">NEW THREAD</button>
+                        <button class="btn btn-primary" id="exit-profile" type="button" style="display: none;">BACK</button>
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle" id="user-type" style="display:none;">User</button>
+                        
+
+                    </div>
+                    <!-- /Inner main header -->
+        
+                    <!-- Inner main body -->                    
+                    
+                    
+                    <div class="inner-main-body" id="forumn-body">
+                        <div class="inner-main-cards" id="inner-main-cards">
+                            <!-- THIS IS WHERE THE THREAD CARDS GO-->
+                        </div>
+                        
+                        <div class="inner-main-content">
+                            <div class="content-body" id="content-body" style="display:none;">
+                                <div class="content-scroll-container" id="content-scroll-container">
+                                    <div class="thread-Q" id="thread-Q">
+                                        <!-- THIS IS WHERE THE THREAD QUESTION GOES -->
+                                    </div>
+                                    
+                                    <div class="thread-As" id="thread-As">
+                                        <h4 class="title mt-15" id="answer-title">Answers 0</h4>
+                                        <!-- THIS IS WHERE THE COMMENTS GO -->
+                                        
+                                    </div>
+
+                                    <!-- THIS IS THE COMMENT BOX -->
+                                    <div class="comment-section" id="comment-section" style="display:none;">
+                                        <h2 class="title mt-4" id="title">Comment</h2>
+                                        <textarea class="comment-box" id="comment-box" placeholder="Write a comment..." rows="12"></textarea>
+                                        <button id="post-comment" type="button" class="btn btn-lg btn-primary btn-block mt-5" >Comment</button>
+                                    </div>
+                                    
+                                    <!-- THIS IS THE DATE, LIKES AND WATCHES -->
+                                </div>
+                                <div class="meta-info" id="meta-info" style="display: none;">
+                                    <span class="meta-span" id="date-created">Date: ${created.date} | Time: ${created.time}</span>
+                                </div>
+                                <div class="like-watch-box" id="like-watch-box" style="display: none">
+                                    <div class="like-box">
+                                        <div class="heart-icon">❤️</div>
+                                        <div class="likes-count" id="likes-count"></div>
+                                    </div>
+                                    <div class="watch-box">
+                                        <div class="eye-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                            </svg>
+                                        </div>
+                                        <div class="watch-count" id="watch-count"></div>
+                                    </div>
+                                </div> 
+
+                                
+                                  
+                            </div>
+
+                            <!-- NEW THREAD PAGE -->
+                            <div class="new-thread" id="new-thread" style="display:none;">
+                                <p class="title-label mt-5" id="title-label">Title</p>
+                                <input type="text" id="new-thread-title" class="new-thread-title" required autofocus>
+                                <p class="mt-3"><span>Public?</span>
+                                <input type="checkbox" id="isPublic" class="isPublic"></p>
+                                <p class="new-thread-content-label mt-4">Please enter your question in the box below</p>
+                                <textarea class="form-control" id="new-thread-content" rows="15"></textarea>
+                                <input type="button" class="btn btn-lg btn-primary btn-block mt-5" id="post" name="post" value="Post">
+                            </div>
+
+                            <!-- EDIT THREAD PAGE -->
+                            <div class="edit-thread" id="edit-thread" style="display:none;">
+                                <p class="title-label mt-5" id="title-label">Title</p>
+                                <input type="text" id="edit-thread-title" class="edit-thread-title" required autofocus>
+                                <p class="mt-3"><span>Public?</span>
+                                <input type="checkbox" id="isPublic2" class="isPublic"></p>
+                                <p class="mt-1" id="edit-thread-locked"></p>
+                                <p class="edit-thread-content-label mt-4">Please enter your question in the box below</p>
+                                <textarea class="form-control" id="edit-thread-content" rows="15"></textarea>
+                                <input type="button" class="btn btn-lg btn-primary btn-block mt-5" id="edit-submit" name="edit-submit" value="Save">
+                            </div>
+                        </div>
+
+                        
+
+                    
+                    </div>
+
+                    
+                    <!-- THIS PAGE SHOWS THE USER PROFILE BELOW IS JUST STUB CODE, AN EXAMPLE -->
+                    <div class="inner-main-body" id="profile-body" style="display:none;">
+                        <div class="profile-container" id="profile-container">
+                            <div class="img-name-id-adm" id="img-name-id-adm">
+                                <div class="profile-img-container" id="profile-img-container">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 338 287">
+                                        <path fill="#DDD" d="m169,.5a169,169 0 1,0 2,0zm0,86a76,76 0 1
+                                        1-2,0zM57,287q27-35 67-35h92q40,0 67,35a164,164 0 0,1-226,0"/>
+                                    </svg>
+                                </div>
+                                <div class="profile-dets" id="profile-dets">
+                                    <h2 class="profile-name" id="profile-name">Name</h2>
+                                    <p class="profile-id" id="profile-id">#1234</p>
+                                    <p class="profile-email mt-3" id="profile-email">Email: harry@kyrikos.com</p>
+                                    <p class="profile-admin" id="profile-admin">Admin: Yes</p>
+                                    <div class="update-btn-container" id="update-btn-container">
+                                        <input type="button" class="btn btn-primary mt-4" id="update-profile" name="update-profile" value="Update">
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                            <h2 class="mt-5">User Threads</h2>
+                            <div class="user-threads" id="user-threads">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="media forum-item">
+                                            <div class="media-body">
+                                                <h6><a href="#" data-toggle="collapse" data-target=".forum-content" class="text-body">Realtime fetching data</a></h6>
+                                                <p class="text-secondary mb-1">
+                                                    Yo lecture bossman, me focken dog ate me homework lad
+                                                </p>
+                                                <div class="profile-like-box" id="profile-like-box">
+                                                    <div class="heart-icon-comm">❤️</div>
+                                                    <div class="likes-count-comm" id="likes-count-comm">25</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                    </div>
+
+                    <!-- THIS IS THE PROFILE UPDATE PAGE -->
+                    <div class="inner-main-body" id="profile-update-body" style="display:none;">
+                        <div class="profile-container">
+                            <h2>Edit Profile</h2>
+                            <div class="">
+                                <label for="edit-image">Profile Image:</label>
+                                <input type="file" class="form-control" id="edit-image">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-name">Name:</label>
+                                <input type="text" class="form-control" id="edit-name">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-email">Email:</label>
+                                <input type="email" class="form-control" id="edit-email">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-password">Password (new or leave blank):</label>
+                                <input type="password" class="form-control" id="edit-password">
+                            </div>
+                            
+                            <button type="button" class="btn btn-primary" id="save-profile-changes">Save Changes</button>
+                        </div>
+                    </div>
+                    <!-- /Inner main -->
+                </div>
+
+                    
+
+
+
+
+
+        </div>
+
+
+    </body> 
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm//bootstrap/4.5.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
